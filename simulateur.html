@@ -312,7 +312,7 @@ html[dir="rtl"] .case-dropdown .case-dropdown-menu a{text-align:right}
 /* =======================================================================
    CONFIGURATION — modifiez ces deux lignes
    ======================================================================= */
-var CONTACT = "mailto:contact@exemple.com?subject=Simulation%20d'automatisation";
+var CONTACT = "mailto:adlane-amine@hotmail.fr?subject=Simulation%20d%27automatisation";
 var DEVISE  = "€";   /* mettez "MAD" et ajustez les coûts horaires ci-dessous */
 
 /* =======================================================================
@@ -1056,6 +1056,15 @@ function presetFor(sectorId, processId){
   return { volume:p.volume, minutes:p.minutes, actors:p.actors, hourlyCost:s.hourlyCost, rework:p.rework, repetitive:p.repetitive };
 }
 
+// Shared URLs are untrusted; use the same limits and steps as the controls.
+function readBounded(raw, spec){
+  if (raw === null || raw.trim() === "") return null;
+  var n = Number(raw);
+  if (!Number.isFinite(n)) return null;
+  var clamped = Math.min(spec.max, Math.max(spec.min, n));
+  var snapped = spec.min + Math.round((clamped-spec.min)/spec.step)*spec.step;
+  return Number(Math.min(spec.max, Math.max(spec.min, snapped)).toFixed(8));
+}
 function readUrl(){
   var u = new URLSearchParams(location.search);
   var sid = u.get("s");
@@ -1066,14 +1075,16 @@ function readUrl(){
   var s = sectorById(sid);
   state.sector = sid;
   state.process = processById(s, u.get("p") || s.processes[0].id).id;
-  state.size = u.get("z") || "pme";
+  state.size = sizeById(u.get("z") || "pme").id;
   state.inputs = presetFor(state.sector, state.process);
-  for (var k in QS){
-    var raw = u.get(QS[k]);
-    if (raw === null) continue;
-    var n = Number(raw);
-    if (isFinite(n)) { state.inputs[k] = n; state.touched[k] = true; }
-  }
+  SLIDERS.forEach(function(spec){
+    var n = readBounded(u.get(QS[spec.key]), spec);
+    if (n !== null) { state.inputs[spec.key] = n; state.touched[spec.key] = true; }
+  });
+  ASSUMPTIONS.forEach(function(spec){
+    var n = readBounded(u.get("a_"+spec.key), spec);
+    if (n !== null) state.ov[spec.key] = n;
+  });
   return true;
 }
 
@@ -1081,6 +1092,7 @@ function writeUrl(){
   var u = new URLSearchParams();
   u.set("s", state.sector); u.set("p", state.process); u.set("z", state.size);
   for (var k in state.touched) if (state.touched[k]) u.set(QS[k], String(state.inputs[k]));
+  ASSUMPTIONS.forEach(function(spec){ if (state.ov[spec.key] != null) u.set("a_"+spec.key, String(state.ov[spec.key])); });
   history.replaceState(null, "", "?" + u.toString());
 }
 
@@ -1194,7 +1206,7 @@ function render(){
   });
   var anyTouched = false;
   for (var k in state.touched) if (state.touched[k]) anyTouched = true;
-  el("reset").style.display = anyTouched ? "" : "none";
+  el("reset").style.display = (anyTouched || Object.keys(state.ov).length) ? "" : "none";
 
   ASSUMPTIONS.forEach(function(x){
     el("as-"+x.key).value = a[x.key];
@@ -1259,10 +1271,14 @@ el("reset").addEventListener("click", function(){
 });
 el("copy").addEventListener("click", function(){
   var b = this;
-  navigator.clipboard && navigator.clipboard.writeText(location.href).then(function(){
-    b.textContent = "Lien copié";
-    setTimeout(function(){ b.textContent = "Copier le lien de cette simulation"; }, 2200);
-  });
+  var lang = document.documentElement.lang || "fr";
+  var msg = {fr:["Lien copié","Copier le lien de cette simulation"],en:["Link copied","Copy this simulation link"],it:["Link copiato","Copia il link di questa simulazione"],es:["Enlace copiado","Copiar el enlace de esta simulación"],ar:["تم نسخ الرابط","نسخ رابط هذه المحاكاة"]}[lang] || ["Lien copié","Copier le lien de cette simulation"];
+  function fallback(){ window.prompt(msg[1], location.href); }
+  if (!navigator.clipboard || !navigator.clipboard.writeText) { fallback(); return; }
+  navigator.clipboard.writeText(location.href).then(function(){
+    b.textContent = msg[0];
+    setTimeout(function(){ b.textContent = msg[1]; }, 2200);
+  }).catch(fallback);
 });
 el("contact").href = CONTACT;
 
