@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-page="sim">
 <head>
+<script src="/assets/site-ui.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,10 +22,7 @@
   --sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace; --radius:3px;
 }
-@media (prefers-color-scheme:dark){
-  :root{--ink:#eceee9;--paper:#141615;--surface:#1c1f1d;--line:#303430;--line-soft:#262a27;
-  --muted:#9aa096;--petrol:#4fb3ac;--ochre:#d3a252;--ochre-soft:#302719;--brick:#d9756a;}
-}
+
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -175,26 +173,29 @@ html[dir="rtl"] .case-dropdown .case-dropdown-menu a{text-align:right}
 .case-menu-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .case-dropdown .case-dropdown-menu a:hover .case-menu-kicker{color:var(--petrol)}
 </style>
+<link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 <header class="sim-topbar" aria-label="Navigation">
   <div class="sim-nav-wrap">
-    <a href="index.html" class="sim-brand">A. ADLANE</a>
+    <a href="/index.html" class="sim-brand">A. ADLANE</a>
     <nav class="sim-nav">
+      <a href="/stack/" class="nav-stack">Stack</a>
       <div class="case-dropdown">
   <button type="button" class="case-dropdown-trigger" aria-expanded="false">
-    <span data-i18n="nav.caseStudies">Cas d'étude</span><span class="case-chevron" aria-hidden="true">⌄</span>
+    <span data-shared-label="0">Cas d'étude</span><span class="case-chevron" aria-hidden="true">⌄</span>
   </button>
   <div class="case-dropdown-menu" role="menu">
-    <a href="cas-etude-reporting.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csReportingKicker">01 · Data</span><span data-i18n="nav.csReporting">Reporting &amp; data</span></a>
-    <a href="cas-etude-acquisition.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csAcqKicker">02 · Acquisition</span><span data-i18n="nav.csAcquisition">Acquisition automatisée</span></a>
-    <a href="cas-etude-recrutement.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csRecruitKicker">03 · Talent</span><span data-i18n="nav.csRecruitment">Screening &amp; recrutement</span></a>
+    <a href="/cas-etude-reporting.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csReportingKicker">01 · Data</span><span data-shared-label="1">Reporting &amp; data</span></a>
+    <a href="/cas-etude-acquisition.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csAcqKicker">02 · Acquisition</span><span data-shared-label="2">Acquisition automatisée</span></a>
+    <a href="/cas-etude-recrutement.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csRecruitKicker">03 · Talent</span><span data-shared-label="3">Screening &amp; recrutement</span></a>
   </div>
 </div>
-      <a href="simulateur.html" class="nav-sim is-current" aria-current="page" data-i18n="nav.simulator">Simulateur</a>
+      <a href="/simulateur.html" class="nav-sim is-current" aria-current="page" data-shared-label="4">Simulateur</a>
     </nav>
     <div class="sim-right">
-      <a href="index.html#contact" class="sim-contact" data-i18n="nav.contact">Contact</a>
+      <button class="theme-toggle" type="button" aria-label="Changer de thème"><span class="theme-icon moon" aria-hidden="true">☾</span><span class="theme-icon sun" aria-hidden="true">☀</span></button>
+      <a href="/index.html#contact" class="sim-contact" data-shared-label="5">Contact</a>
       <div class="lang-switch" role="group" aria-label="Langue / Language">
         <button type="button" class="lang-trigger" aria-expanded="false" aria-label="Langue / Language"><span class="lang-current">FR</span><span class="lang-chevron" aria-hidden="true">⌄</span></button>
         <div class="lang-menu" role="menu">
@@ -209,7 +210,8 @@ html[dir="rtl"] .case-dropdown .case-dropdown-menu a{text-align:right}
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" lang="fr" dir="ltr">
+  <p id="sim-language-note" hidden data-shared-label="10"></p>
   <header style="margin-bottom:26px;max-width:660px">
     <p class="eyebrow">Simulateur</p>
     <h1>Ce que l'automatisation change réellement dans votre processus</h1>
@@ -1294,47 +1296,8 @@ render();
   var l='fr';try{var saved=localStorage.getItem('site-lang');if(ui[saved])l=saved}catch(e){}apply(l);
 })();
 </script>
-<script>
-(function(){
-  var dropdown=document.querySelector('.case-dropdown');
-  if(!dropdown) return;
-  var trigger=dropdown.querySelector('.case-dropdown-trigger');
-  function close(){dropdown.removeAttribute('data-open');trigger.setAttribute('aria-expanded','false');}
-  trigger.addEventListener('click',function(e){e.stopPropagation();var open=dropdown.getAttribute('data-open')==='true';if(open) close();else{dropdown.setAttribute('data-open','true');trigger.setAttribute('aria-expanded','true');}});
-  document.addEventListener('click',function(){close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-  dropdown.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close();});});
-})();
-</script>
 
-<script>
-/* selecteur de langue compact - partage par toutes les pages */
-(function(){
-  var sw=document.querySelector('.lang-switch');
-  if(!sw) return;
-  var trg=sw.querySelector('.lang-trigger');
-  var cur=sw.querySelector('.lang-current');
-  if(!trg||!cur) return;
-  function sync(){
-    var a=sw.querySelector('.lang-btn.active');
-    if(a) cur.textContent=(a.getAttribute('data-lang')||'fr').toUpperCase();
-  }
-  function close(){sw.removeAttribute('data-open');trg.setAttribute('aria-expanded','false');}
-  trg.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(sw.getAttribute('data-open')==='true'){close();}
-    else{sw.setAttribute('data-open','true');trg.setAttribute('aria-expanded','true');}
-  });
-  document.addEventListener('click',function(e){if(!sw.contains(e.target)) close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-  Array.prototype.forEach.call(sw.querySelectorAll('.lang-btn'),function(b){
-    b.addEventListener('click',function(){setTimeout(function(){sync();close();},0);});
-  });
-  if(window.MutationObserver){
-    new MutationObserver(sync).observe(sw,{subtree:true,attributes:true,attributeFilter:['class']});
-  }
-  sync();
-})();
-</script>
+
+
 </body>
 </html>

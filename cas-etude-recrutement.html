@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page="case">
 <head>
+<script src="/assets/site-ui.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -329,27 +330,30 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-betwe
 .rv.in{opacity:1; transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1; transform:none; transition:none}}
 </style>
+<link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <a class="back" href="index.html" data-i18n="cr.nav.back">← Retour au site</a>
+    <a class="back" href="/index.html" data-i18n="cr.nav.back">← Retour au site</a>
     <nav class="page-nav" aria-label="Navigation">
+      <a href="/stack/" class="nav-stack">Stack</a>
       <div class="case-dropdown">
   <button type="button" class="case-dropdown-trigger" aria-expanded="false">
     <span data-i18n="nav.caseStudies">Cas d'étude</span><span class="case-chevron" aria-hidden="true">⌄</span>
   </button>
   <div class="case-dropdown-menu" role="menu">
-    <a href="cas-etude-reporting.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csReportingKicker">01 · Data</span><span data-i18n="nav.csReporting">Reporting &amp; data</span></a>
-    <a href="cas-etude-acquisition.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csAcqKicker">02 · Acquisition</span><span data-i18n="nav.csAcquisition">Acquisition automatisée</span></a>
-    <a href="cas-etude-recrutement.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csRecruitKicker">03 · Talent</span><span data-i18n="nav.csRecruitment">Screening &amp; recrutement</span></a>
+    <a href="/cas-etude-reporting.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csReportingKicker">01 · Data</span><span data-i18n="nav.csReporting">Reporting &amp; data</span></a>
+    <a href="/cas-etude-acquisition.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csAcqKicker">02 · Acquisition</span><span data-i18n="nav.csAcquisition">Acquisition automatisée</span></a>
+    <a href="/cas-etude-recrutement.html" role="menuitem" aria-current="page"><span class="case-menu-kicker" data-i18n="nav.csRecruitKicker">03 · Talent</span><span data-i18n="nav.csRecruitment">Screening &amp; recrutement</span></a>
   </div>
 </div>
-      <a href="simulateur.html" class="nav-sim" data-i18n="nav.simulator">Simulateur</a>
+      <a href="/simulateur.html" class="nav-sim" data-i18n="nav.simulator">Simulateur</a>
     </nav>
     <div class="topbar-right">
-      <a href="index.html#contact" class="top-contact" data-i18n="nav.contact">Contact</a>
+      <button class="theme-toggle" type="button" aria-label="Changer de thème"><span class="theme-icon moon" aria-hidden="true">☾</span><span class="theme-icon sun" aria-hidden="true">☀</span></button>
+      <a href="/index.html#contact" class="top-contact" data-i18n="nav.contact">Contact</a>
       <div class="lang-switch" role="group" aria-label="Langue / Language">
         <button type="button" class="lang-trigger" aria-expanded="false" aria-label="Langue / Language"><span class="lang-current">FR</span><span class="lang-chevron" aria-hidden="true">⌄</span></button>
         <div class="lang-menu" role="menu">
@@ -808,9 +812,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-betwe
       grandeur en cinq minutes.
     </p>
     <div class="btns">
-      <a class="btn btn-p" href="simulateur.html" data-i18n="cr.cta.b1">Ouvrir le simulateur</a>
+      <a class="btn btn-p" href="/simulateur.html" data-i18n="cr.cta.b1">Ouvrir le simulateur</a>
       <a class="btn btn-s" href="mailto:adlane-amine@hotmail.fr?subject=Automatisation%20du%20screening%20-%20cabinet%20de%20recrutement" data-i18n="cr.cta.b2">Parler du projet</a>
-      <a class="btn btn-s" href="cas-etude-acquisition.html" data-i18n="cr.cta.b3">Autre cas d'étude</a>
+      <a class="btn btn-s" href="/cas-etude-acquisition.html" data-i18n="cr.cta.b3">Autre cas d'étude</a>
     </div>
   </div>
 </section>
@@ -851,47 +855,8 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-betwe
  var start='fr';try{var saved=localStorage.getItem('site-lang');if(T[saved])start=saved}catch(e){}apply(start);
 })();
 </script>
-<script>
-(function(){
-  var dropdown=document.querySelector('.case-dropdown');
-  if(!dropdown) return;
-  var trigger=dropdown.querySelector('.case-dropdown-trigger');
-  function close(){dropdown.removeAttribute('data-open');trigger.setAttribute('aria-expanded','false');}
-  trigger.addEventListener('click',function(e){e.stopPropagation();var open=dropdown.getAttribute('data-open')==='true';if(open) close();else{dropdown.setAttribute('data-open','true');trigger.setAttribute('aria-expanded','true');}});
-  document.addEventListener('click',function(){close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-  dropdown.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close();});});
-})();
-</script>
 
-<script>
-/* selecteur de langue compact - partage par toutes les pages */
-(function(){
-  var sw=document.querySelector('.lang-switch');
-  if(!sw) return;
-  var trg=sw.querySelector('.lang-trigger');
-  var cur=sw.querySelector('.lang-current');
-  if(!trg||!cur) return;
-  function sync(){
-    var a=sw.querySelector('.lang-btn.active');
-    if(a) cur.textContent=(a.getAttribute('data-lang')||'fr').toUpperCase();
-  }
-  function close(){sw.removeAttribute('data-open');trg.setAttribute('aria-expanded','false');}
-  trg.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(sw.getAttribute('data-open')==='true'){close();}
-    else{sw.setAttribute('data-open','true');trg.setAttribute('aria-expanded','true');}
-  });
-  document.addEventListener('click',function(e){if(!sw.contains(e.target)) close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-  Array.prototype.forEach.call(sw.querySelectorAll('.lang-btn'),function(b){
-    b.addEventListener('click',function(){setTimeout(function(){sync();close();},0);});
-  });
-  if(window.MutationObserver){
-    new MutationObserver(sync).observe(sw,{subtree:true,attributes:true,attributeFilter:['class']});
-  }
-  sync();
-})();
-</script>
+
+
 </body>
 </html>
