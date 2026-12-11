@@ -17,7 +17,8 @@
       document.querySelectorAll('.lang-trigger').forEach(function(b){b.setAttribute('aria-label',l[6]);var c=b.querySelector('.lang-current');if(c)c.textContent=lang.toUpperCase()});
       document.querySelectorAll('.lang-btn').forEach(function(b){var on=b.dataset.lang===lang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
       document.querySelectorAll('[data-shared-label]').forEach(function(n){n.textContent=l[Number(n.dataset.sharedLabel)]});
-      var note=document.getElementById('sim-language-note');if(note){note.hidden=lang==='fr';note.textContent=l[10]}
+      var note=document.getElementById('sim-language-note');if(note){note.hidden=lang==='fr';note.textContent=l[10];note.lang=lang;note.dir=lang==='ar'?'rtl':'ltr'}
+      var partial=document.getElementById('partial-language-note');if(partial){partial.hidden=lang==='fr';partial.textContent=({"fr":"Certains passages sont actuellement disponibles en français.","en":"Some passages are currently available in French.","it":"Alcuni passaggi sono attualmente disponibili in francese.","es":"Algunos pasajes están disponibles actualmente en francés.","ar":"بعض المقاطع متاحة حالياً باللغة الفرنسية."})[lang];partial.lang=lang;partial.dir=lang==='ar'?'rtl':'ltr'}
     }
     menus.forEach(function(m){
       var t=trigger(m);if(!t)return;
