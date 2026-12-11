@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page="home">
 <head>
+<script src="/assets/site-ui.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -549,14 +550,8 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
     .domain-grid{grid-template-columns:1fr;}
   }
 </style>
-<script>
-(function(){
-  try{
-    var t=localStorage.getItem('site-theme');
-    if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t);
-  }catch(e){}
-})();
-</script>
+
+<link rel="stylesheet" href="/assets/site-ui.css">
 </head>
 <body>
 
@@ -581,13 +576,13 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
     <span data-i18n="nav.caseStudies">Cas d'étude</span><span class="case-chevron" aria-hidden="true">⌄</span>
   </button>
   <div class="case-dropdown-menu" role="menu">
-    <a href="cas-etude-reporting.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csReportingKicker">01 · Data</span><span data-i18n="nav.csReporting">Reporting &amp; data</span></a>
-    <a href="cas-etude-acquisition.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csAcqKicker">02 · Acquisition</span><span data-i18n="nav.csAcquisition">Acquisition automatisée</span></a>
-    <a href="cas-etude-recrutement.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csRecruitKicker">03 · Talent</span><span data-i18n="nav.csRecruitment">Screening &amp; recrutement</span></a>
+    <a href="/cas-etude-reporting.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csReportingKicker">01 · Data</span><span data-i18n="nav.csReporting">Reporting &amp; data</span></a>
+    <a href="/cas-etude-acquisition.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csAcqKicker">02 · Acquisition</span><span data-i18n="nav.csAcquisition">Acquisition automatisée</span></a>
+    <a href="/cas-etude-recrutement.html" role="menuitem"><span class="case-menu-kicker" data-i18n="nav.csRecruitKicker">03 · Talent</span><span data-i18n="nav.csRecruitment">Screening &amp; recrutement</span></a>
   </div>
 </div>
-        <a class="stack-link" href="stack/" data-i18n="nav.stack">Stack</a>
-        <a class="sim-link" href="simulateur.html" data-i18n="nav.simulator">Simulateur</a>
+        <a class="stack-link" href="/stack/" data-i18n="nav.stack">Stack</a>
+        <a class="sim-link" href="/simulateur.html" data-i18n="nav.simulator">Simulateur</a>
       </div>
       <div class="nav-actions">
         <a href="#contact" class="nav-cta" data-i18n="nav.contact">Contact</a>
@@ -1328,29 +1323,6 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
   }catch(e){}
   applyLanguage(startLang);
 
-  // theme
-  var themeToggle = document.getElementById('theme-toggle');
-  var savedTheme = null;
-  try{ savedTheme = localStorage.getItem('site-theme'); }catch(e){}
-  if(!savedTheme) savedTheme = 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  function updateThemeButton(){
-    if(!themeToggle) return;
-    var light = document.documentElement.getAttribute('data-theme') === 'light';
-    themeToggle.setAttribute('aria-pressed', light ? 'true' : 'false');
-    themeToggle.setAttribute('aria-label', light ? 'Activer le thème sombre' : 'Activer le thème clair');
-    themeToggle.setAttribute('title', light ? 'Activer le thème sombre' : 'Activer le thème clair');
-  }
-  updateThemeButton();
-  if(themeToggle){
-    themeToggle.addEventListener('click', function(){
-      var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next);
-      try{ localStorage.setItem('site-theme', next); }catch(e){}
-      updateThemeButton();
-    });
-  }
-
   document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
 
   // close mobile nav on link click
@@ -1379,47 +1351,8 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
 </script>
 
 
-<script>
-(function(){
-  var dropdown=document.querySelector('.case-dropdown');
-  if(!dropdown) return;
-  var trigger=dropdown.querySelector('.case-dropdown-trigger');
-  function close(){dropdown.removeAttribute('data-open');trigger.setAttribute('aria-expanded','false');}
-  trigger.addEventListener('click',function(e){e.stopPropagation();var open=dropdown.getAttribute('data-open')==='true';if(open) close();else{dropdown.setAttribute('data-open','true');trigger.setAttribute('aria-expanded','true');}});
-  document.addEventListener('click',function(e){if(!dropdown.contains(e.target)) close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-  dropdown.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
-})();
-</script>
 
-<script>
-/* selecteur de langue compact - partage par toutes les pages */
-(function(){
-  var sw=document.querySelector('.lang-switch');
-  if(!sw) return;
-  var trg=sw.querySelector('.lang-trigger');
-  var cur=sw.querySelector('.lang-current');
-  if(!trg||!cur) return;
-  function sync(){
-    var a=sw.querySelector('.lang-btn.active');
-    if(a) cur.textContent=(a.getAttribute('data-lang')||'fr').toUpperCase();
-  }
-  function close(){sw.removeAttribute('data-open');trg.setAttribute('aria-expanded','false');}
-  trg.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(sw.getAttribute('data-open')==='true'){close();}
-    else{sw.setAttribute('data-open','true');trg.setAttribute('aria-expanded','true');}
-  });
-  document.addEventListener('click',function(e){if(!sw.contains(e.target)) close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
-  Array.prototype.forEach.call(sw.querySelectorAll('.lang-btn'),function(b){
-    b.addEventListener('click',function(){setTimeout(function(){sync();close();},0);});
-  });
-  if(window.MutationObserver){
-    new MutationObserver(sync).observe(sw,{subtree:true,attributes:true,attributeFilter:['class']});
-  }
-  sync();
-})();
-</script>
+
+
 </body>
 </html>
