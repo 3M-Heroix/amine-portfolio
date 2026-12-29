@@ -473,7 +473,7 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
 .case-menu-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .case-dropdown-menu a:hover .case-menu-kicker{color:var(--cyan)}
 
-@media(max-width:1100px){
+@media(max-width:1250px){
   .case-dropdown{width:100%;display:block}
   .case-dropdown-trigger{width:100%;justify-content:space-between;font-size:12.5px;padding:11px 2px;border:0;background:transparent;border-bottom:1px solid var(--line-soft);border-radius:0}
   .case-dropdown-trigger:hover,.case-dropdown[data-open="true"] .case-dropdown-trigger{background:transparent;border-color:var(--line-soft)}
@@ -496,7 +496,7 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
     .lang-trigger{font-size:9.5px;padding:7px 8px;}
     .theme-toggle{width:31px;height:31px;font-size:14px;}
   }
-  @media (max-width: 1100px){
+  @media (max-width: 1250px){
     nav.links{
       position:fixed; top:0; right:0; left:auto; width:min(390px,88vw); height:100dvh;
       background:var(--navy); flex-direction:column; align-items:stretch; justify-content:flex-start;
@@ -548,6 +548,13 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
     .sector-grid{grid-template-columns:1fr 1fr;}
     .domain-grid{grid-template-columns:1fr;}
   }
+
+  /* Professional training portfolio */
+  .training-preview{padding:48px 0;background:var(--navy-panel);border-bottom:1px solid var(--line-soft)}
+  .training-intro{display:flex;justify-content:space-between;align-items:center;gap:24px}
+  .training-intro .lede{margin-bottom:0}
+  .training-intro .btn{flex:0 0 auto;max-width:100%;white-space:normal}
+  @media(max-width:750px){.training-intro{flex-direction:column;align-items:flex-start}}
 </style>
 <script>
 (function(){
@@ -573,7 +580,8 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
         <a href="#marche" data-i18n="nav.marche">Tendances</a>
         <a href="#experience" data-i18n="nav.exp">Expérience</a>
         <a href="#competences" data-i18n="nav.comp">Compétences</a>
-        <a href="#formation" data-i18n="nav.form">Formation</a>
+        <a href="#formation" data-i18n="nav.form">Diplômes</a>
+        <a href="formations.html" data-i18n="nav.trainingPortfolio">Mes formations</a>
       </div>
       <div class="nav-featured">
         <div class="case-dropdown">
@@ -750,6 +758,17 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
   </section>
 
   <!-- CASE STUDIES -->
+  
+  <!-- PROFESSIONAL TRAINING -->
+  <section id="formations-professionnelles" class="training-preview">
+    <div class="wrap">
+      <div class="training-intro">
+        <div><h2 class="section-title" data-i18n="trainingPortfolio.title">Consultant-formateur en entreprise</h2>
+        <p class="lede" data-i18n="trainingPortfolio.desc">Des parcours sur mesure, construits avec les équipes et ancrés dans leurs besoins opérationnels : audit et automatisation, cloud et IT, marketing et relation client.</p></div>
+        <a class="btn btn-primary" href="formations.html" data-i18n="trainingPortfolio.cta">Voir les formations animées</a>
+      </div>
+    </div>
+  </section>
   <section id="cas-usage">
     <div class="wrap reveal">
       <p class="eyebrow" data-i18n="cas.eyebrow">Preuves</p>
@@ -1265,6 +1284,17 @@ html[dir="rtl"] .case-dropdown-menu a{text-align:right}
   Object.assign(translations.it.nav, {caseStudies:"Casi di studio", csReportingKicker:"01 · Data", csReporting:"Reporting & dati", csAcqKicker:"02 · Acquisition", csAcquisition:"Acquisizione automatizzata", csRecruitKicker:"03 · Talent", csRecruitment:"Screening & recruiting", simulator:"Simulatore",stack:"Stack"});
   Object.assign(translations.es.nav, {caseStudies:"Casos de estudio", csReportingKicker:"01 · Datos", csReporting:"Reporting y datos", csAcqKicker:"02 · Adquisición", csAcquisition:"Adquisición automatizada", csRecruitKicker:"03 · Talento", csRecruitment:"Screening y selección", simulator:"Simulador",stack:"Stack"});
 
+
+  Object.assign(translations.fr.nav,{form:"Diplômes",trainingPortfolio:"Mes formations"});
+  translations.fr.trainingPortfolio={"title":"Consultant-formateur en entreprise","desc":"Des parcours sur mesure, construits avec les équipes et ancrés dans leurs besoins opérationnels : audit et automatisation, cloud et IT, marketing et relation client.","cta":"Voir les formations animées"};
+  Object.assign(translations.en.nav,{form:"Education",trainingPortfolio:"My training"});
+  translations.en.trainingPortfolio={"title":"Corporate training consultant","desc":"Tailored learning pathways grounded in operational needs: audit and automation, cloud and IT, marketing and customer relations.","cta":"Explore my training experience"};
+  Object.assign(translations.it.nav,{form:"Studi",trainingPortfolio:"I miei corsi"});
+  translations.it.trainingPortfolio={"title":"Consulente formatore aziendale","desc":"Percorsi su misura basati sulle esigenze operative: audit e automazione, cloud e IT, marketing e relazioni con i clienti.","cta":"Scopri i corsi svolti"};
+  Object.assign(translations.es.nav,{form:"Estudios",trainingPortfolio:"Mis cursos"});
+  translations.es.trainingPortfolio={"title":"Consultor de formación empresarial","desc":"Programas a medida basados en necesidades operativas: auditoría y automatización, cloud y TI, marketing y relación con clientes.","cta":"Ver las formaciones impartidas"};
+  Object.assign(translations.ar.nav,{form:"الشهادات",trainingPortfolio:"دوراتي"});
+  translations.ar.trainingPortfolio={"title":"مستشار ومدرب مهني","desc":"برامج تدريبية حسب الاحتياجات العملية: التدقيق والأتمتة والحوسبة السحابية وتقنية المعلومات والتسويق وعلاقات العملاء.","cta":"استكشف الدورات المقدمة"};
 
   function getPath(obj, path){
     var parts = path.split('.');
